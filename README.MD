@@ -86,4 +86,4 @@ Algerian-Forest-Fire-Prediction/
 
 ## 👨‍💻 Author
 
-- **Siddharth Gautam** — [GitHub Profile](https://github.com)
+- **Siddharth Gautam** — [siddharth-gautam90](https://github.com)
