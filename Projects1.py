@@ -8,9 +8,10 @@ from sklearn.preprocessing import StandardScaler
 app = Flask(__name__)
 
 # Import Ridge regressor model and standard scale pickle file
-ridge_model = pickle.load(open('Machine Learning/Projects/ridge.pkl', 'rb'))
-standard_scaler = pickle.load(open('Machine Learning/Projects/scaler.pkl', 'rb'))
-
+# ridge_model = pickle.load(open('Machine Learning/Projects/ridge.pkl', 'rb'))
+# standard_scaler = pickle.load(open('Machine Learning/Projects/scaler.pkl', 'rb'))
+ridge_model = pickle.load(open('ridge.pkl', 'rb'))
+standard_scaler = pickle.load(open('scaler.pkl', 'rb'))
 # Route for home page
 @app.route('/')
 def index():
