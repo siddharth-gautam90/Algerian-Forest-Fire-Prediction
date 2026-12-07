@@ -5,7 +5,8 @@ import pandas as pd
 import matplotlib.pyplot  as plt
 from sklearn.preprocessing import StandardScaler
 
-app = Flask(__name__)
+application = Flask(__name__)
+app = application
 
 # Import Ridge regressor model and standard scale pickle file
 # ridge_model = pickle.load(open('Machine Learning/Projects/ridge.pkl', 'rb'))
