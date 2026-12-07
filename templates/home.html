@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FWI Prediction - Algerian Forest Fires</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        h2 {
+            text-align: center;
+            color: #d9534f;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login">
+        <h1>FWI Prediction</h1>
+
+        <!-- Main Input For Receiving Query to our ML -->
+        <form action="{{ url_for('predict_datapoint') }}" method="post">
+            <input type="number" step="any" name="Temperature" placeholder="Temperature (e.g., 32)" required="required" />
+            <input type="number" step="any" name="RH" placeholder="Relative Humidity - RH (e.g., 57)" required="required" />
+            <input type="number" step="any" name="Ws" placeholder="Wind Speed - Ws (e.g., 18)" required="required" />
+            <input type="number" step="any" name="Rain" placeholder="Rain in mm (e.g., 0.0)" required="required" />
+            <input type="number" step="any" name="FFMC" placeholder="FFMC (e.g., 65.7)" required="required" />
+            <input type="number" step="any" name="DMC" placeholder="DMC (e.g., 3.4)" required="required" />
+            <input type="number" step="any" name="ISI" placeholder="ISI (e.g., 1.3)" required="required" />
+         
+
+            <!-- Dropdown for Classes (0 = Not Fire, 1 = Fire) -->
+            <select name="Classes" required="required">
+                <option value="" disabled selected>Select Fire Class</option>
+                <option value="0">Not Fire (0)</option>
+                <option value="1">Fire (1)</option>
+            </select>
+
+            <!-- Dropdown for Region (0 = Bejaia, 1 = Sidi-Bel Abbes) -->
+            <select name="Region" required="required">
+                <option value="" disabled selected>Select Region</option>
+                <option value="0">Bejaia Region (0)</option>
+                <option value="1">Sidi-Bel Abbes Region (1)</option>
+            </select>
+
+            <button type="submit">Predict FWI</button>
+        </form>
+
+        {% if result is defined %}
+            <h2>THE FWI prediction is {{ result }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
